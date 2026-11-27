@@ -197,9 +197,8 @@ Four files reach the router: `CONTROL/postinst`, `CONTROL/prerm`,
 
 - OpenWrt has no `sftp-server`, so `scp` fails. Stream instead:
   `ssh <host> 'cat > /path' < localfile`.
-- `apk-tools` on the device has no `mkpkg`, and OpenWrt 25.12 cannot install an
-  `.ipk`. Building a package needs the SDK; for a quick check, deploy the payload
-  files and compare checksums.
+- `apk-tools` on the device has no `mkpkg`. Building a package needs the SDK;
+  for a quick check, deploy the payload files and compare checksums.
 - ACL changes need `/etc/init.d/rpcd reload`, which drops active LuCI sessions.
 - Name the package in every transaction. A blanket upgrade is never appropriate
   on a live router; `scripts/check-apk-trust.sh` fails the build if one appears

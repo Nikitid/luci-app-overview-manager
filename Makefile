@@ -60,7 +60,7 @@ define Package/luci-app-overview-manager/install
 
 	# scripts/po2lmo.py is a byte-compatible reimplementation of the luci-base
 	# po2lmo tool. Using it keeps this package independent of the LuCI feed
-	# host tools and produces the same catalogs as the SDK-less IPK build.
+	# host tools and produces the same catalogs as scripts/stage-package.sh.
 	$(INSTALL_DIR) $(1)/usr/lib/lua/luci/i18n
 	$(foreach language,$(LUCI_LANGUAGES), \
 		$(foreach po,$(wildcard ${CURDIR}/po/$(language)/*.po), \
