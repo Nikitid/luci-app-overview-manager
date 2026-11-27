@@ -26,7 +26,7 @@ jobs:
           python-version: "3.12"
       - name: Verify tag
         run: ./scripts/check-release-tag.sh "${GITHUB_REF_NAME}"
-      - name: Validate and build
+      - name: Validate
         run: ./scripts/ci-check.sh
       - name: Install OpenWrt SDK build dependencies
         run: |
@@ -76,8 +76,6 @@ jobs:
           body_path: ${{ runner.temp }}/release-notes.md
           prerelease: ${{ contains(github.ref_name, '_rc') || contains(github.ref_name, '_beta') || contains(github.ref_name, '_alpha') }}
           files: |
-            dist/*.ipk
-            dist/SHA256SUMS
             dist/apk/*
       # Best effort: the feed also rebuilds on a daily schedule and on manual
       # dispatch, so a missing or expired token delays the index but never
