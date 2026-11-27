@@ -190,8 +190,9 @@ rather than the sources, so the checked set cannot drift from what is installed;
 it also runs `busybox ash -n` on each script when a `busybox` binary is present,
 which no pattern list can replace.
 
-Four files reach the router: `CONTROL/postinst`, `CONTROL/prerm`,
-`etc/uci-defaults/luci-app-overview-manager` and `usr/libexec/overview-manager`.
+Two files of the staged tree reach the router, `etc/uci-defaults/luci-app-overview-manager`
+and `usr/libexec/overview-manager`; the package's post-install and pre-removal scripts
+are written in the `Makefile` and are not in the staged tree, so this check does not scan them.
 
 ## Working against a real device
 

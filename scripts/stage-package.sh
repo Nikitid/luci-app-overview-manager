@@ -8,7 +8,6 @@ stage="${1:?usage: stage-package.sh STAGE_DIR}"
 
 rm -rf "$stage"
 mkdir -p \
-  \
   "$stage/etc/config" \
   "$stage/etc/uci-defaults" \
   "$stage/usr/libexec" \
